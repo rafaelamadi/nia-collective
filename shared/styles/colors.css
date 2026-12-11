@@ -1,0 +1,122 @@
+:root {
+  /* Neutral Color Palette
+     Template grey scale, kept for the mid-grey granularity a UI needs.
+     (The NIA neutral roles live further down: brand-ink / brand-paper / grey-*.) */
+  --color-neutral-25: #fcfcfc;
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+  --color-neutral-950: #030712;
+
+  /* Semantic - Success (Green) */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+
+  /* Semantic - Warning (Amber) */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+
+  /* Semantic - Error (Red) */
+  --color-error-50: #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-200: #fecaca;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+  --color-error-700: #b91c1c;
+
+  /* Semantic - Info (Blue) */
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-200: #bfdbfe;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+
+  /* ============================================================
+     NIA Collective — Brand Palette (primitives)
+     Source: docs/NIA_Collective_Design_System.md v1.0 (6 Dec 2026)
+     Role map (7 Dec change): Collective = black/white/greys ·
+     Voice = mustard · Impact = brown (#b8977e).
+     Coral + purple are the v1.0 practice accents, superseded by the
+     7 Dec change. Kept, not deleted, pending NIA sign-off.
+     Intents are wired in semantics.css.
+     ============================================================ */
+
+  /* Mustard */
+  --color-mustard-50: #fef6e3;
+  --color-mustard-100: #fceec8;
+  --color-mustard-200: #fadf99;
+  --color-mustard-300: #f8d16b;
+  --color-mustard-400: #f6c546;
+  --color-mustard-500: #c9a23c;
+  --color-mustard-600: #a78734;
+  --color-mustard-700: #856c2d;
+  --color-mustard-800: #635226;
+
+  /* Coral */
+  --color-coral-50: #fceae3;
+  --color-coral-100: #fad6c8;
+  --color-coral-200: #f5b499;
+  --color-coral-300: #f1916b;
+  --color-coral-400: #ed7646;
+  --color-coral-500: #c2623c;
+  --color-coral-600: #a15434;
+  --color-coral-700: #80452d;
+  --color-coral-800: #603626;
+
+  /* Purple */
+  --color-purple-50: #ebebfe;
+  --color-purple-100: #d7d8fd;
+  --color-purple-200: #b5b7fb;
+  --color-purple-300: #9496f9;
+  --color-purple-400: #797cf7;
+  --color-purple-500: #6567ca;
+  --color-purple-600: #5658a8;
+  --color-purple-700: #464886;
+  --color-purple-800: #373863;
+
+  /* Brown */
+  --color-brown-50: #f3ede9;
+  --color-brown-100: #e6dad1;
+  --color-brown-200: #d2bcac;
+  --color-brown-300: #b8977e;
+  --color-brown-400: #9a6b47;
+  --color-brown-500: #7f5a3d;
+  --color-brown-600: #6b4d35;
+  --color-brown-700: #57402e;
+  --color-brown-800: #433226;
+
+  /* Neutrals (NIA Collective) */
+  --color-brand-ink: #141414;
+  --color-brand-paper: #fdf9f1;
+  --color-brand-page: #f8f6f2; /* page backgrounds; paper stays for text/elements on dark */
+  --color-grey-900: #2e2e2e;
+  --color-grey-700: #4a4a4a;
+  --color-grey-600: #5c5c5c;
+  --color-grey-400: #8f8f8f;
+  --color-grey-300: #bdbdbd;
+  --color-grey-200: #dedcd7;
+
+  /* Feedback */
+  --color-error: #b3261e;
+
+  /* Base */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+}

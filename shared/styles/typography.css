@@ -1,0 +1,172 @@
+:root {
+  /* Font Families
+     Faces are loaded in app/layout.tsx via next/font/google and exposed as
+     --font-sans-face. These tokens point at it —
+     never write a raw font-family in a component. */
+  --font-sans: var(--font-sans-face), 'Kanit', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Kanit is used for everything; display is an alias of sans */
+  --font-display: var(--font-sans);
+
+  /* Font Sizes — existing ramp updated to the NIA core scale.
+     rem with the px equivalent (root 16px). Large steps clamp down on narrow
+     screens so type stays responsive; the designer's mobile scale is still
+     outstanding (replace the min values). */
+  --text-xs: 0.75rem;
+  /* 12px */
+  --text-sm: 0.875rem;
+  /* 14px */
+  --text-base: 1.25rem;
+  /* 20px */
+  --text-lg: 1.25rem;
+  /* 20px */
+  --text-xl: 1.5rem;
+  /* 24px */
+  --text-2xl: clamp(1.625rem, 3vw, 2rem);
+  /* 26px → 32px */
+  --text-2-5xl: 2rem;
+  /* 32px · fixed. Where the 2xl clamp tops out: page headings below md */
+  --text-3xl: clamp(1.875rem, 3.8vw, 2.5rem);
+  /* 30px → 40px */
+  --text-4xl: clamp(2.125rem, 4.5vw, 3rem);
+  /* 34px → 48px */
+  --text-5xl: clamp(2.375rem, 5.2vw, 3.5rem);
+  /* 38px → 56px */
+  --text-6xl: clamp(2.5rem, 5.6vw, 3.75rem);
+  /* 40px → 60px */
+  --text-7xl: clamp(4rem, 11vw, 7.5rem);
+  /* 64px → 120px · principle headings (sheet: Display / Principle 160;
+     reduced to 120 on 9 Dec, may change). Mobile min provisional. */
+  --text-8xl: clamp(4.5rem, 14vw, 12.5rem);
+  /* 72px → 200px · founder name (sheet: Display / Founders 200 / 208).
+     Mobile min provisional. */
+
+  /* Lead paragraph (founder intro). Steps instead of a fluid clamp so every
+     size stays on the 4px scale; line height is always size + 8px.
+     20/28 → 24/32 from 768px → 28/36 from 1280px. */
+  --text-lead: 1.25rem;
+  --leading-lead: 1.75rem;
+  @media (min-width: 48rem) {
+    --text-lead: 1.5rem;
+    --leading-lead: 2rem;
+  }
+  @media (min-width: 80rem) {
+    --text-lead: 1.75rem;
+    --leading-lead: 2.25rem;
+  }
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Line Heights — four groups cover the scale (unitless) */
+  --leading-none: 1;
+  --leading-tight: 1.04;   /* display: 200 → 208px */
+  --leading-snug: 1.2;     /* headings: 40 → 48px · 60 → 72px */
+  --leading-normal: 1.5;   /* body: 20 → 30px · 24 → 36px */
+  --leading-relaxed: 1.6;  /* caption: 14 → 22px */
+  --leading-loose: 2;
+}
+
+/* Element defaults live in Tailwind's base layer so any utility class on the
+   element (text-*, leading-*, mb-*, etc.) can override them. Unlayered rules
+   would beat every Tailwind utility regardless of specificity. */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--text-base);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Assignment: Kanit for everything, headings included */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-semibold);
+    color: var(--text-base);
+    line-height: var(--leading-snug);
+  }
+
+  h1 {
+    font-size: var(--text-6xl);
+  }
+
+  h2 {
+    font-size: var(--text-4xl);
+  }
+
+  h3 {
+    font-size: var(--text-3xl);
+  }
+
+  h4 {
+    font-size: var(--text-2xl);
+  }
+
+  h5 {
+    font-size: var(--text-xl);
+  }
+
+  h6 {
+    font-size: var(--text-lg);
+  }
+
+  p {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    margin-bottom: var(--spacing-4);
+    color: var(--text-base);
+  }
+}
+
+/* Utilities */
+
+/* Size Variants */
+.text-xs { font-size: var(--text-xs); line-height: var(--leading-normal); }
+.text-sm { font-size: var(--text-sm); line-height: var(--leading-normal); }
+.text-base { font-size: var(--text-base); line-height: var(--leading-normal); }
+.text-lg { font-size: var(--text-lg); line-height: var(--leading-normal); }
+.text-xl { font-size: var(--text-xl); line-height: var(--leading-snug); }
+.text-2xl { font-size: var(--text-2xl); line-height: var(--leading-snug); }
+.text-3xl { font-size: var(--text-3xl); line-height: var(--leading-snug); }
+.text-4xl { font-size: var(--text-4xl); line-height: var(--leading-snug); }
+.text-5xl { font-size: var(--text-5xl); line-height: var(--leading-snug); }
+.text-6xl { font-size: var(--text-6xl); line-height: var(--leading-snug); }
+.text-7xl { font-size: var(--text-7xl); line-height: var(--leading-tight); }
+.text-8xl { font-size: var(--text-8xl); line-height: var(--leading-tight); }
+.text-lead { font-size: var(--text-lead); line-height: var(--leading-lead); }
+
+/* Weight Variants */
+.font-regular { font-weight: var(--weight-regular); }
+.font-medium { font-weight: var(--weight-medium); }
+.font-semibold { font-weight: var(--weight-semibold); }
+.font-bold { font-weight: var(--weight-bold); }
+
+/* Line-height Variants — declared after the size variants so they override
+   the default line-height a .text-* class sets (e.g. .text-lg .leading-snug = 20/24) */
+.leading-none { line-height: var(--leading-none); }
+.leading-tight { line-height: var(--leading-tight); }
+.leading-snug { line-height: var(--leading-snug); }
+.leading-normal { line-height: var(--leading-normal); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+.leading-loose { line-height: var(--leading-loose); }
+
+/* Intent Variants (Colors) */
+.text-default { color: var(--text-base); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-tertiary); }
+.text-brand { color: var(--text-brand); }
+.text-error { color: var(--text-error); }
+.text-success { color: var(--text-success); }
+.text-warning { color: var(--text-warning); }
+.text-info { color: var(--text-info); }
+.text-inverse { color: var(--text-inverse); }

@@ -1,0 +1,215 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    white-space: nowrap;
+
+    border-radius: var(--radius-button);
+    border: 1px solid transparent;
+
+    font-family: var(--font-sans);
+    font-weight: var(--weight-medium);
+    font-size: var(--text-base);
+    line-height: 1;
+
+    padding: var(--spacing-2) var(--spacing-4);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    /* Default disabled state */
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+/* Variants */
+.btn-primary {
+    background-color: var(--color-action-primary);
+    color: var(--text-inverse);
+
+    &:hover {
+        background-color: var(--color-action-primary-hover);
+    }
+
+    &:active {
+        transform: translateY(1px);
+    }
+}
+
+/* Mustard and NIA Impact brown. On hover a layer wipes up from the bottom edge
+   (black by default, off-white on dark surfaces) and the label changes colour
+   to stay readable. The layer sits behind the label (z-index -1 inside an
+   isolated button). */
+.btn-secondary,
+.btn-tertiary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--text-primary);
+    /* The 1px border sits outside the wipe layer, so it changes colour
+       with it rather than leaving a coloured ring */
+    transition: color 200ms ease 100ms, border-color 200ms ease 200ms;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--btn-wipe, var(--bg-primary));
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+        color: var(--btn-wipe-text, var(--text-inverse));
+        border-color: var(--btn-wipe, var(--bg-primary));
+    }
+
+    &:hover::before {
+        transform: scaleY(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &::before {
+            transition: none;
+        }
+    }
+}
+
+.btn-secondary {
+    background-color: var(--color-action-secondary);
+    border-color: var(--color-action-secondary);
+}
+
+.btn-tertiary {
+    background-color: var(--color-action-tertiary);
+    border-color: var(--color-action-tertiary);
+}
+
+/* Put on a dark surface (black section, footer): mustard and brown buttons
+   inside wipe to off-white with black text instead of black, which would
+   vanish. */
+.btn-on-dark {
+    --btn-wipe: var(--text-inverse);
+    --btn-wipe-text: var(--text-primary);
+}
+
+/* Off-white, for use on the black Collective surface */
+.btn-inverse {
+    background-color: var(--text-inverse);
+    color: var(--text-primary);
+
+    &:hover {
+        background-color: var(--bg-surface-hover);
+    }
+}
+
+.btn-outline-secondary {
+    background-color: transparent;
+    color: var(--color-action-secondary);
+    border: 2px solid var(--color-action-secondary);
+
+    &:hover {
+        background-color: var(--color-action-secondary);
+        color: var(--text-primary);
+    }
+}
+
+.btn-outline-tertiary {
+    background-color: transparent;
+    color: var(--color-action-tertiary);
+    border: 2px solid var(--color-action-tertiary);
+
+    &:hover {
+        background-color: var(--color-action-tertiary);
+        color: var(--text-primary);
+    }
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--text-secondary);
+
+    &:hover {
+        background-color: var(--bg-surface-hover);
+        color: var(--text-primary);
+    }
+}
+
+.btn-destructive {
+    background-color: var(--bg-danger);
+    color: var(--text-inverse);
+
+    &:hover {
+        background-color: var(--bg-danger-hover);
+    }
+}
+
+.btn-link {
+    background-color: transparent;
+    color: var(--link-color);
+    padding: 0;
+    height: auto;
+    border: none;
+    vertical-align: baseline;
+    font-weight: var(--weight-medium);
+
+    &:hover {
+        color: var(--link-hover);
+        text-decoration: underline;
+    }
+
+    &:disabled {
+        color: var(--text-disabled);
+        text-decoration: none;
+    }
+}
+
+/* Sizes */
+.btn-sm {
+    font-size: var(--text-xs);
+    padding: var(--spacing-1-5) var(--spacing-3);
+}
+
+.btn-md {
+    font-size: var(--text-base);
+    padding: var(--spacing-2) var(--spacing-4);
+}
+
+.btn-lg {
+    font-size: var(--text-base);
+    padding: var(--spacing-3) var(--spacing-6);
+}
+
+.btn-xl {
+    font-size: var(--text-lg);
+    padding: var(--spacing-4) var(--spacing-8);
+}
+
+/* Utility classes for icon buttons */
+.btn-icon-only {
+    padding: 0;
+    width: var(--spacing-10);
+    height: var(--spacing-10);
+}
+
+.btn-icon-only-sm {
+    width: var(--spacing-8);
+    height: var(--spacing-8);
+}
+
+.btn-icon-only-lg {
+    width: var(--spacing-12);
+    height: var(--spacing-12);
+}
+
+.btn-icon-only-xl {
+    width: var(--spacing-14);
+    height: var(--spacing-14);
+}

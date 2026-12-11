@@ -1,0 +1,77 @@
+:root {
+  /* Backgrounds */
+  --bg-page: var(--color-brand-page);
+  --bg-surface: var(--color-white);
+  --bg-surface-hover: var(--color-grey-200);
+  --bg-surface-active: var(--color-grey-300);
+  --bg-surface-elevated: var(--color-white);
+
+  /* Collective black surface. Hover/subtle are derived, never fabricated. */
+  --bg-primary: var(--color-brand-ink);
+  --bg-primary-hover: color-mix(in srgb, var(--color-brand-ink) 88%, white);
+  --bg-primary-subtle: color-mix(in srgb, var(--color-brand-ink) 8%, var(--color-brand-paper));
+
+  /* NIA Voice mustard surface */
+  --bg-secondary: var(--color-mustard-400);
+  --bg-secondary-hover: var(--color-mustard-500);
+  --bg-secondary-subtle: var(--color-mustard-50);
+
+  /* NIA Impact brown surface (#b8977e = brown 300, per 7 Dec change) */
+  --bg-tertiary: var(--color-brown-300);
+  --bg-tertiary-subtle: var(--color-brown-50);
+
+  --bg-danger: var(--color-error);
+  --bg-danger-hover: color-mix(in srgb, var(--color-error) 88%, black);
+  --bg-danger-subtle: var(--color-error-50);
+
+  /* Action Colors
+     Confirmed 7 Dec: primary = Collective black + off-white text.
+     Secondary = NIA Voice mustard · Tertiary = NIA Impact brown. */
+  --color-action-primary: var(--color-brand-ink);
+  --color-action-primary-hover: color-mix(in srgb, var(--color-brand-ink) 88%, white);
+  --color-action-secondary: var(--color-mustard-400);
+  --color-action-secondary-hover: var(--color-mustard-500);
+  --color-action-tertiary: var(--color-brown-300);
+  --color-action-tertiary-hover: var(--color-brown-400);
+  --color-action-disabled: var(--color-grey-300);
+
+  --foreground: var(--text-base);
+  --background: var(--bg-page);
+
+  /* Text Colors */
+  --text-base: var(--color-brand-ink);
+  --text-primary: var(--color-brand-ink);
+  --text-secondary: var(--color-grey-600);
+  /* Muted step. The doc reserves grey-400 for borders/icons, not text —
+     flagged for review rather than silently darkened. */
+  --text-tertiary: var(--color-grey-400);
+  --text-disabled: var(--color-grey-300);
+
+  --text-brand: var(--color-mustard-700);
+  --text-inverse: var(--color-brand-paper);
+
+  --text-success: var(--color-success-700);
+  --text-warning: var(--color-warning-700);
+  --text-error: var(--color-error-700);
+  --text-info: var(--color-info-700);
+
+  /* Borders */
+  --border-default: var(--color-grey-400);
+  --border-subtle: var(--color-grey-200);
+  --border-strong: var(--color-grey-700);
+  --border-focus: var(--color-brand-ink);
+
+  --border-error: var(--color-error-200);
+  --border-success: var(--color-success-200);
+
+  /* Component Specific Semantics */
+  --link-color: var(--color-mustard-700);
+  --link-hover: var(--color-mustard-800);
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-popover: var(--shadow-lg);
+
+  --radius-card: var(--radius-lg);
+  --radius-button: var(--radius-none);
+  --radius-input: var(--radius-none);
+}
